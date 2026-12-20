@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Redirect, Link } from 'react-router-dom'
+import { Navigate, Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { useLogin } from '~/hooks/useLogin'
 import { useId } from '~/hooks/useId'
@@ -30,11 +30,11 @@ const SignIn = () => {
           setIsSubmitting(false)
         })
     },
-    [email, password],
+    [email, password, login],
   )
 
   if (auth) {
-    return <Redirect to="/" />
+    return <Navigate to="/" replace />
   }
 
   return (
